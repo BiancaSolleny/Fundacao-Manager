@@ -210,6 +210,20 @@ A implementação de testes automatizados é uma possibilidade de evolução fut
 
 ![Validação](imagens/validacao.png)
 
+## Demonstração online
+
+A aplicação também está disponível para demonstração através do Render:
+
+**Acessar aplicação:** [[link Render](https://fundacao-manager.onrender.com)]
+
+A versão online utiliza o plano gratuito de hospedagem.
+
+Os dados armazenados no SQLite da versão online podem ser reinicializados devido às limitações de armazenamento da hospedagem gratuita.
+
+Para utilização com persistência de dados, recomenda-se a execução local conforme as instruções disponíveis neste documento.
+
+A aplicação online possui finalidade demonstrativa e deve ser utilizada exclusivamente com dados fictícios.
+
 ## Considerações finais
 
 O desenvolvimento deste projeto possibilitou a aplicação prática de conceitos de engenharia de software e o aprendizado de C#, desenvolvimento de APIs HTTP, integração entre frontend e backend e persistência de dados.
