@@ -84,6 +84,7 @@ function obterDadosFormulario() {
 
 
 function limparFormulario() {
+    botaoSalvar.classList.remove("edicao");
     formulario.reset();
 
     campoId.value = "";
@@ -97,6 +98,7 @@ function limparFormulario() {
 
 
 function preencherFormulario(fundacao) {
+    botaoSalvar.classList.add("edicao");
     campoId.value = fundacao.id;
     campoNome.value = fundacao.nome;
     campoCnpj.value = formatarCnpj(fundacao.cnpj);
@@ -163,7 +165,17 @@ function renderizarTabela(fundacoes) {
         const botaoEditar = document.createElement("button");
 
         botaoEditar.type = "button";
-        botaoEditar.textContent = "Editar";
+        botaoEditar.innerHTML = `
+            <svg class="icone" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3
+                        L9 17l-4 1 1-4Z"/>
+            </svg>
+        `;
+
+        botaoEditar.title = "Editar fundação";
+        botaoEditar.setAttribute("aria-label", "Editar fundação");
         botaoEditar.className = "botao editar";
 
         botaoEditar.addEventListener("click", () => {
@@ -173,7 +185,18 @@ function renderizarTabela(fundacoes) {
         const botaoExcluir = document.createElement("button");
 
         botaoExcluir.type = "button";
-        botaoExcluir.textContent = "Excluir";
+        botaoExcluir.innerHTML = `
+            <svg class="icone" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path d="M3 6h18"/>
+                <path d="M8 6V4h8v2"/>
+                <path d="m19 6-1 14H6L5 6"/>
+                <path d="M10 10v6M14 10v6"/>
+            </svg>
+        `;
+
+        botaoExcluir.title = "Excluir fundação";
+        botaoExcluir.setAttribute("aria-label", "Excluir fundação");
         botaoExcluir.className = "botao excluir";
 
         botaoExcluir.addEventListener("click", () => {
