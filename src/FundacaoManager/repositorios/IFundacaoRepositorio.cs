@@ -1,6 +1,6 @@
-using FundacaoManager.Models;
+using FundacaoManager.Modelos;
 
-namespace FundacaoManager.Repositories;
+namespace FundacaoManager.Repositorios;
 
 public interface IFundacaoRepositorio
 {

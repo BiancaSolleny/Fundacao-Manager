@@ -1,4 +1,4 @@
-namespace FundacaoManager.Models;
+namespace FundacaoManager.Modelos;
 
 public class Fundacao
 {

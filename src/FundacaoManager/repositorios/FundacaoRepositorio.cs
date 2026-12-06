@@ -1,21 +1,21 @@
 using Microsoft.Data.Sqlite;
-using FundacaoManager.Models;
-using FundacaoManager.Infrastructure;
+using FundacaoManager.Modelos;
+using FundacaoManager.Infraestrutura;
 
-namespace FundacaoManager.Repositories;
+namespace FundacaoManager.Repositorios;
 
 public class FundacaoRepositorio : IFundacaoRepositorio
 {
-    private readonly Database _database;
+    private readonly BancoDados _bancodados;
 
-    public FundacaoRepositorio(Database database)
+    public FundacaoRepositorio(BancoDados bancodados)
     {
-        _database = database;
+        _bancodados = bancodados;
     }
 
     public int Cadastrar(Fundacao fundacao)
     {
-        using var conexao = _database.CriarConexao();
+        using var conexao = _bancodados.CriarConexao();
         conexao.Open();
 
         using var comando = conexao.CreateCommand();
@@ -35,7 +35,7 @@ public class FundacaoRepositorio : IFundacaoRepositorio
 
     public Fundacao? BuscarPorCnpj(string cnpj)
     {
-        using var conexao = _database.CriarConexao();
+        using var conexao = _bancodados.CriarConexao();
         conexao.Open();
 
         using var comando = conexao.CreateCommand();
@@ -55,7 +55,7 @@ public class FundacaoRepositorio : IFundacaoRepositorio
 
     public Fundacao? BuscarPorId(int id)
     {
-        using var conexao = _database.CriarConexao();
+        using var conexao = _bancodados.CriarConexao();
         conexao.Open();
 
         using var comando = conexao.CreateCommand();
@@ -77,7 +77,7 @@ public class FundacaoRepositorio : IFundacaoRepositorio
     {
         List<Fundacao> fundacoes = new();
 
-        using var conexao = _database.CriarConexao();
+        using var conexao = _bancodados.CriarConexao();
         conexao.Open();
 
         using var comando = conexao.CreateCommand();
@@ -100,7 +100,7 @@ public class FundacaoRepositorio : IFundacaoRepositorio
 
     public bool Atualizar(Fundacao fundacao)
     {
-        using var conexao = _database.CriarConexao();
+        using var conexao = _bancodados.CriarConexao();
         conexao.Open();
 
         using var comando = conexao.CreateCommand();
@@ -124,7 +124,7 @@ public class FundacaoRepositorio : IFundacaoRepositorio
 
     public bool Excluir(int id)
     {
-        using var conexao = _database.CriarConexao();
+        using var conexao = _bancodados.CriarConexao();
         conexao.Open();
 
         using var comando = conexao.CreateCommand();

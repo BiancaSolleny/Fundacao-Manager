@@ -1,45 +1,45 @@
 using System.Net.Mail;
 using System.Text.RegularExpressions;
-using FundacaoManager.Models;
+using FundacaoManager.Modelos;
 
-namespace FundacaoManager.Validators;
+namespace FundacaoManager.Validacao;
 
-public static class FundacaoValidator
+public static class ValidadorFundacao
 {
     public static void Validar(Fundacao fundacao)
     {
         if (string.IsNullOrWhiteSpace(fundacao.Nome))
         {
             throw new ArgumentException(
-                "O nome da fundação é obrigatório."
+                "O nome da fundacao e' obrigatorio."
             );
         }
 
-        if (!CnpjValidator.Validar(fundacao.Cnpj))
+        if (!ValidadorCNPJ.Validar(fundacao.Cnpj))
         {
             throw new ArgumentException(
-                "Informe um CNPJ válido."
+                "Informe um CNPJ valido."
             );
         }
 
         if (!ValidarEmail(fundacao.Email))
         {
             throw new ArgumentException(
-                "Informe um e-mail válido."
+                "Informe um e-mail valido."
             );
         }
 
         if (!ValidarTelefone(fundacao.Telefone))
         {
             throw new ArgumentException(
-                "Informe um telefone válido."
+                "Informe um telefone valido."
             );
         }
 
         if (string.IsNullOrWhiteSpace(fundacao.Instituicao))
         {
             throw new ArgumentException(
-                "A instituição apoiada é obrigatória."
+                "A instituicao apoiada e' obrigatoria."
             );
         }
     }

@@ -1,44 +1,44 @@
-using FundacaoManager.Models;
-using FundacaoManager.Repositories;
-using FundacaoManager.Validators;
+using FundacaoManager.Modelos;
+using FundacaoManager.Repositorios;
+using FundacaoManager.Validacao;
 using Microsoft.Data.Sqlite;
 
-namespace FundacaoManager.Services;
+namespace FundacaoManager.Servicos;
 
-public class FundacaoService
+public class FundacaoServico
 {
-    private readonly IFundacaoRepositorio _repository;
+    private readonly IFundacaoRepositorio _repositorio;
 
-    public FundacaoService(IFundacaoRepositorio repository)
+    public FundacaoServico(IFundacaoRepositorio repositorio)
     {
-        _repository = repository;
+        _repositorio = repositorio;
     }
 
     public Fundacao Cadastrar(Fundacao fundacao)
     {
         NormalizarDados(fundacao);
 
-        FundacaoValidator.Validar(fundacao);
+        ValidadorFundacao.Validar(fundacao);
 
         Fundacao? existente = 
-            _repository.BuscarPorCnpj(fundacao.Cnpj);
+            _repositorio.BuscarPorCnpj(fundacao.Cnpj);
 
         if (existente != null)
         {
             throw new InvalidOperationException(
-                "Já existe uma fundação cadastrada com este CNPJ."
+                "Ja existe uma fundacao cadastrada com este CNPJ."
             );
         }
 
         try
         {
-            fundacao.Id = _repository.Cadastrar(fundacao);
+            fundacao.Id = _repositorio.Cadastrar(fundacao);
         }
         catch (SqliteException ex)
             when (ex.SqliteExtendedErrorCode == 2067)
         {
             throw new InvalidOperationException(
-                "Já existe uma fundação cadastrada com este CNPJ.",
+                "Ja existe uma fundacao cadastrada com este CNPJ.",
                 ex
             );
         }
@@ -48,15 +48,15 @@ public class FundacaoService
 
     public Fundacao BuscarPorCnpj(string cnpj)
     {
-        cnpj = CnpjValidator.Normalizar(cnpj);
+        cnpj = ValidadorCNPJ.Normalizar(cnpj);
 
         Fundacao? fundacao = 
-            _repository.BuscarPorCnpj(cnpj);
+            _repositorio.BuscarPorCnpj(cnpj);
 
         if (fundacao == null)
         {
             throw new KeyNotFoundException(
-                "Fundação não encontrada"
+                "Fundacao nao encontrada"
             );
         }
 
@@ -65,17 +65,17 @@ public class FundacaoService
 
     public List<Fundacao> Listar()
     {
-        return _repository.Listar();
+        return _repositorio.Listar();
     }
 
     public Fundacao Atualizar(int id, Fundacao fundacao)
     {
-        Fundacao? existente = _repository.BuscarPorId(id);
+        Fundacao? existente = _repositorio.BuscarPorId(id);
 
         if (existente == null)
         {
             throw new KeyNotFoundException(
-                "Fundação não encontrada"
+                "Fundacao nao encontrada"
             );
         }
 
@@ -83,24 +83,24 @@ public class FundacaoService
 
         NormalizarDados(fundacao);
 
-        FundacaoValidator.Validar(fundacao);
+        ValidadorFundacao.Validar(fundacao);
 
         Fundacao? mesmoCnpj =
-            _repository.BuscarPorCnpj(fundacao.Cnpj);
+            _repositorio.BuscarPorCnpj(fundacao.Cnpj);
 
         if (mesmoCnpj != null && mesmoCnpj.Id != id)
         {
             throw new InvalidOperationException(
-                "Já existe outra fundação com este CNPJ."
+                "Ja existe outra fundacao com este CNPJ."
             );
         }
 
         try
         {
-            if (!_repository.Atualizar(fundacao))
+            if (!_repositorio.Atualizar(fundacao))
             {
                 throw new KeyNotFoundException(
-                    "Fundação não encontrada"
+                    "Fundacao nao encontrada"
                 );
             }
         }
@@ -108,7 +108,7 @@ public class FundacaoService
             when (ex.SqliteExtendedErrorCode == 2067)
         {
             throw new InvalidOperationException(
-                "Já existe outra fundação com este CNPJ.",
+                "Ja existe outra fundacao com este CNPJ.",
                 ex
             );
         }
@@ -118,10 +118,10 @@ public class FundacaoService
 
     public void Excluir(int id)
     {
-        if (!_repository.Excluir(id))
+        if (!_repositorio.Excluir(id))
         {
             throw new KeyNotFoundException(
-                "Fundação não encontrada"
+                "Fundacao nao encontrada"
             );
         }
     }
@@ -131,7 +131,7 @@ public class FundacaoService
         fundacao.Nome = fundacao.Nome?.Trim() ?? "";
 
         fundacao.Cnpj =
-            CnpjValidator.Normalizar(fundacao.Cnpj);
+            ValidadorCNPJ.Normalizar(fundacao.Cnpj);
 
         fundacao.Email = fundacao.Email?.Trim() ?? "";
 

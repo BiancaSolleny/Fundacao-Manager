@@ -1,11 +1,11 @@
 using Microsoft.Data.Sqlite;
-namespace FundacaoManager.Infrastructure;
+namespace FundacaoManager.Infraestrutura;
 
-public class Database
+public class BancoDados
 {
     private readonly string _connectionString;
 
-    public Database(string caminhoBanco)
+    public BancoDados(string caminhoBanco)
     {
         _connectionString = $"Data Source={caminhoBanco}";
     }

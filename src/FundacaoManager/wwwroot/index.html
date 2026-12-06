@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fundação Manager</title>
+
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+
+<body>
+    <header class="cabecalho">
+        <div class="container">
+            <h1>Fundação Manager</h1>
+            <p>Sistema de Gestão de Fundações de Apoio</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="introducao">
+            <h2>Gerenciamento de fundações</h2>
+            <p>
+                Cadastre, consulte e gerencie as fundações de apoio.
+            </p>
+        </section>
+
+        <section class="indicador">
+            <span>Fundações cadastradas</span>
+            <strong id="total-fundacoes">0</strong>
+        </section>
+
+        <section class="cartao">
+
+            <h2 id="titulo-formulario">Cadastrar fundação</h2>
+
+            <p class="descricao">
+                Preencha todos os campos abaixo.
+            </p>
+
+            <form id="formulario-fundacao">
+
+                <input type="hidden" id="fundacao-id">
+
+                <div class="campo">
+                    <label for="nome">Nome da fundação</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Digite o nome da fundação"
+                        required
+                    >
+                </div>
+
+                <div class="linha-campos">
+
+                    <div class="campo">
+                        <label for="cnpj">CNPJ</label>
+                        <input
+                            type="text"
+                            id="cnpj"
+                            name="cnpj"
+                            placeholder="00.000.000/0000-00"
+                            maxlength="18"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefone">Telefone</label>
+                        <input
+                            type="tel"
+                            id="telefone"
+                            name="telefone"
+                            placeholder="(00) 00000-0000"
+                            maxlength="15"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="contato@fundacao.org.br"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="instituicao">
+                        Instituição apoiada
+                    </label>
+
+                    <input
+                        type="text"
+                        id="instituicao"
+                        name="instituicao"
+                        placeholder="Nome da instituição"
+                        required
+                    >
+                </div>
+
+                <div class="acoes-formulario">
+
+                    <button
+                        type="button"
+                        id="botao-limpar"
+                        class="botao secundario">
+                        Limpar
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="botao-salvar"
+                        class="botao primario">
+                        Cadastrar fundação
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div
+                id="mensagem-formulario"
+                class="mensagem"
+                role="status"
+                hidden>
+            </div>
+
+        </section>
+
+        <section class="cartao">
+
+            <h2>Fundações cadastradas</h2>
+
+            <p class="descricao">
+                Consulte e gerencie os registros existentes.
+            </p>
+
+            <form id="formulario-pesquisa" class="pesquisa">
+
+                <div class="campo">
+                    <label for="pesquisa-cnpj">
+                        Pesquisar pelo CNPJ
+                    </label>
+
+                    <input
+                        type="text"
+                        id="pesquisa-cnpj"
+                        placeholder="Informe o CNPJ"
+                        maxlength="18"
+                        required
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    class="botao primario">
+                    Buscar
+                </button>
+
+                <button
+                    type="button"
+                    id="botao-listar"
+                    class="botao secundario">
+                    Mostrar todas
+                </button>
+
+            </form>
+
+            <div
+                id="mensagem-pesquisa"
+                class="mensagem"
+                role="status"
+                hidden>
+            </div>
+
+            <div class="tabela-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>CNPJ</th>
+                            <th>E-mail</th>
+                            <th>Telefone</th>
+                            <th>Instituição</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabela-fundacoes">
+                        <tr>
+                            <td colspan="6">
+                                Nenhuma fundação exibida.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Fundação Manager — Gestão de Fundações de Apoio</p>
+    </footer>
+
+</body>
+</html>

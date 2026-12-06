@@ -1,8 +1,7 @@
 using System.Text.RegularExpressions;
+namespace FundacaoManager.Validacao;
 
-namespace FundacaoManager.Validators;
-
-public static class CnpjValidator
+public static class ValidadorCNPJ
 {
     public static string Normalizar(string? cnpj)
     {
