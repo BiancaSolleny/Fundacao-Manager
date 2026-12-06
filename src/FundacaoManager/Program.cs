@@ -1,4 +1,6 @@
-﻿using System.Net;
+﻿using FundacaoManager.Models;
+using FundacaoManager.Repositories;
+using System.Net;
 using System.Text;
 using FundacaoManager.Infrastructure;
 
@@ -13,6 +15,8 @@ Database database = new Database(caminhoBanco);
 database.Inicializar();
 
 Console.WriteLine("Banco de dados inicializado com sucesso!");
+
+IFundacaoRepositorio repository = new FundacaoRepositorio(database);
 
 HttpListener servidor = new HttpListener();
 
