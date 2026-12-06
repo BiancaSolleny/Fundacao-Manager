@@ -285,3 +285,85 @@ footer {
         max-width: none;
     }
 }
+
+
+/* Listagem responsiva para dispositivos móveis */
+@media (max-width: 700px) {
+
+    .tabela-container {
+        overflow-x: visible;
+    }
+
+    table,
+    tbody {
+        display: block;
+        width: 100%;
+    }
+
+    thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    tbody tr {
+        display: block;
+        background-color: var(--branco);
+        border: 1px solid var(--borda);
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+
+    tbody td {
+        display: block;
+        width: 100%;
+        padding: 8px 0;
+        border-bottom: none;
+        overflow-wrap: anywhere;
+    }
+
+    tbody td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--texto-secundario);
+        margin-bottom: 4px;
+    }
+
+    tbody td[data-label="Nome"] {
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--primaria-escura);
+    }
+
+    tbody td.celula-acoes {
+        border-top: 1px solid var(--borda);
+        padding-top: 14px;
+        margin-top: 8px;
+    }
+
+    .acoes-tabela {
+        display: flex;
+        gap: 10px;
+    }
+
+    .acoes-tabela .botao {
+        flex: 1;
+        padding: 11px;
+        font-size: 14px;
+    }
+
+    tbody td[colspan] {
+        text-align: center;
+        color: var(--texto-secundario);
+    }
+
+    tbody tr:hover {
+        background-color: var(--branco);
+    }
+}

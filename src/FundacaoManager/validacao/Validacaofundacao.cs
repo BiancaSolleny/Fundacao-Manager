@@ -11,7 +11,7 @@ public static class ValidadorFundacao
         if (string.IsNullOrWhiteSpace(fundacao.Nome))
         {
             throw new ArgumentException(
-                "O nome da fundacao e' obrigatorio."
+                "O nome da fundacao e obrigatorio."
             );
         }
 
@@ -39,7 +39,7 @@ public static class ValidadorFundacao
         if (string.IsNullOrWhiteSpace(fundacao.Instituicao))
         {
             throw new ArgumentException(
-                "A instituicao apoiada e' obrigatoria."
+                "A instituicao apoiada e obrigatoria."
             );
         }
     }

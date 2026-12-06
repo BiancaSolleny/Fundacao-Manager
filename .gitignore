@@ -52,6 +52,12 @@ Generated\ Files/
 TestResult.xml
 nunit-*.xml
 
+# Banco de dados local
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
 # Build Results of an ATL Project
 [Dd]ebugPS/
 [Rr]eleasePS/
