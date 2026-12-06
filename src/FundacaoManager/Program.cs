@@ -30,9 +30,13 @@ FundacaoServico service =
 FundacaoControlador controller =
     new FundacaoControlador(service);
 
-ServidorHttp servidor = new ServidorHttp(
-    "http://localhost:8080/",
-    controller
-);
+string? portaRender = Environment.GetEnvironmentVariable("PORT");
+
+string endereco = string.IsNullOrWhiteSpace(portaRender)
+    ? "http://localhost:8080/"
+    : $"http://+:{portaRender}/";
+
+ServidorHttp servidor =
+    new ServidorHttp(endereco, controller);
 
 await servidor.Iniciar();
