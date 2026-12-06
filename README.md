@@ -196,19 +196,19 @@ A implementação de testes automatizados é uma possibilidade de evolução fut
 
 ### Interface principal
 
-![Interface principal](docs/imagens/interface.png)
+![Interface principal](imagens/interface.png)
 
 ### Cadastro de fundações
 
-![Cadastro](docs/imagens/cadastro.png)
+![Cadastro](imagens/cadastro.png)
 
 ### Consulta por CNPJ
 
-![Consulta](docs/imagens/consulta.png)
+![Consulta](imagens/consulta.png)
 
 ### Validação de duplicidade
 
-![Validação](docs/imagens/validacao.png)
+![Validação](imagens/validacao.png)
 
 ## Considerações finais
 
