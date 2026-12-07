@@ -1,6 +1,6 @@
 # Fundação Manager
 
-Sistema web para cadastro e gerenciamento de Fundações de Apoio, desenvolvido como parte do desafio técnico do processo seletivo para a vaga de Estágio em TI do Conveniar.
+Sistema web para cadastro e gerenciamento de Fundações de Apoio, desenvolvido como parte do desafio técnico do processo seletivo para a vaga de Estágio.
 
 ## Sobre o projeto
 
@@ -66,7 +66,7 @@ Frontend → Servidor HTTP → Controller → Service → Repository → SQLite
 
 **Service Layer:** responsável por centralizar as regras de negócio, incluindo validações e controle de duplicidade de CNPJ.
 
-**Injeção de dependência:** realizada manualmente por meio dos construtores das classes, sem a utilização de frameworks.
+**Injeção de dependência:** realizada manualmente por meio dos construtores das classes.
 
 **SQLite:** escolhido por ser um banco de dados relacional leve, persistente e que não necessita da instalação de um servidor separado.
 
@@ -128,7 +128,6 @@ A comunicação entre frontend e backend é realizada por meio de requisições 
 ### Pré-requisitos
 
 - .NET 10 SDK.
-- Git, caso o projeto seja obtido por meio do repositório.
 
 Não é necessária a instalação de um servidor de banco de dados.
 
@@ -152,7 +151,7 @@ Após a inicialização, acesse o seguinte endereço pelo navegador:
 
 http://localhost:8080/
 
-Para encerrar a aplicação, utilize Ctrl + C no terminal.
+Para encerrar a aplicação, aperte Ctrl + C no terminal.
 
 ## Boas práticas adotadas
 
@@ -166,8 +165,7 @@ Para encerrar a aplicação, utilize Ctrl + C no terminal.
 - Tratamento de exceções.
 - Utilização de códigos HTTP apropriados.
 - Reutilização de métodos para evitar duplicação de código.
-- Utilização de textContent na renderização dos dados, reduzindo riscos de XSS.
-- Versionamento do código com Git.
+- Hospedagem no Render por Docker
 
 ## Testes
 
@@ -181,16 +179,6 @@ Os principais cenários verificados incluem:
 - Tentativa de cadastro duplicado.
 - Alteração de registros.
 - Exclusão de registros.
-
-A implementação de testes automatizados é uma possibilidade de evolução futura do projeto.
-
-## Melhorias futuras
-
-- Implementação de testes unitários e de integração automatizados.
-- Aprimoramento do isolamento entre a lógica de negócio e a infraestrutura.
-- Paginação da listagem de fundações.
-- Aprimoramento do registro de logs.
-- Suporte ao processamento concorrente de requisições, caso necessário.
 
 ## Demonstração da aplicação
 
@@ -220,9 +208,7 @@ A versão online utiliza o plano gratuito de hospedagem.
 
 Os dados armazenados no SQLite da versão online podem ser reinicializados devido às limitações de armazenamento da hospedagem gratuita.
 
-Para utilização com persistência de dados, recomenda-se a execução local conforme as instruções disponíveis neste documento.
-
-A aplicação online possui finalidade demonstrativa e deve ser utilizada exclusivamente com dados fictícios.
+Para utilização com persistência de dados, recomendo a execução local conforme as instruções.
 
 ## Considerações finais
 
