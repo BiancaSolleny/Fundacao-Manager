@@ -1,19 +1,17 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* Cores utilizadas no sistema */
 
 :root {
     --primaria: #4f46e5;
     --primaria-escura: #4338ca;
-    --primaria-clara: #eef2ff;
     --fundo: #f5f6fa;
     --branco: #ffffff;
     --texto: #172033;
     --texto-secundario: #64748b;
     --borda: #e2e8f0;
-    --sucesso: #166534;
-    --erro: #be123c;
-    --sombra: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
+
+/* Configuracoes gerais */
 
 * {
     box-sizing: border-box;
@@ -21,20 +19,20 @@
 
 body {
     margin: 0;
-    font-family: 'Inter', Arial, sans-serif;
+    font-family: Arial, sans-serif;
     background-color: var(--fundo);
     color: var(--texto);
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.5;
 }
 
 .container {
     width: 92%;
-    max-width: 1280px;
-    margin: 0 auto;
+    max-width: 1200px;
+    margin: auto;
 }
 
-/* Cabeçalho */
+/* Cabecalho */
 
 .cabecalho {
     background-color: var(--branco);
@@ -43,157 +41,124 @@ body {
 }
 
 .cabecalho h1 {
+    font-size: 26px;
     margin: 0;
-    color: var(--texto);
-    font-size: 25px;
-    font-weight: 700;
-    letter-spacing: -1px;
 }
 
 .cabecalho p {
-    margin: 4px 0 0;
     color: var(--texto-secundario);
-    font-size: 13px;
+    margin: 4px 0 0;
 }
 
 /* Conteúdo principal */
 
 main {
-    padding-top: 36px;
-    padding-bottom: 36px;
+    padding-top: 30px;
+    padding-bottom: 30px;
 }
 
 .introducao {
-    margin-bottom: 28px;
+    margin-bottom: 24px;
 }
 
 .introducao::before {
     content: "PAINEL DE GERENCIAMENTO";
-    display: block;
     color: var(--primaria);
     font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    margin-bottom: 8px;
+    font-weight: bold;
+    letter-spacing: 1px;
 }
 
 .introducao h2 {
-    margin: 0 0 6px;
     font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -0.9px;
+    margin: 8px 0;
 }
 
 .introducao p,
 .descricao {
     color: var(--texto-secundario);
     margin-top: 0;
-    font-size: 14px;
 }
 
-/* Indicador de fundações */
+/* indicador de fundacoes */
 
 .indicador {
     background-color: var(--branco);
     border: 1px solid var(--borda);
-    border-radius: 12px;
-    padding: 22px 26px;
-    margin-bottom: 28px;
+    border-radius: 10px;
+    padding: 20px;
     max-width: 320px;
-    box-shadow: var(--sombra);
+    margin-bottom: 24px;
 }
 
 .indicador span {
-    display: block;
     color: var(--texto-secundario);
-    font-size: 13px;
-    font-weight: 500;
 }
 
 .indicador strong {
     display: block;
-    color: var(--texto);
     font-size: 36px;
-    font-weight: 700;
-    letter-spacing: -1px;
-    margin-top: 6px;
+    margin: 5px 0;
 }
 
 .indicador::after {
     content: "Registros no sistema";
-    display: block;
     color: var(--texto-secundario);
     font-size: 12px;
 }
 
-/* Cartões */
+/* Cartoes */
 
 .cartao {
     background-color: var(--branco);
     border: 1px solid var(--borda);
-    border-radius: 14px;
-    padding: 28px;
-    margin-bottom: 26px;
-    box-shadow: var(--sombra);
-}
-
-.cartao h2 {
-    margin: 0 0 5px;
-    color: var(--texto);
-    font-size: 21px;
-    font-weight: 600;
-    letter-spacing: -0.5px;
-}
-
-.cartao .descricao {
+    border-radius: 12px;
+    padding: 24px;
     margin-bottom: 24px;
 }
 
-/* Campos do formulário */
+.cartao h2 {
+    font-size: 21px;
+    margin: 0 0 8px;
+}
+
+.descricao {
+    margin-bottom: 20px;
+}
+
+/* Campos do formulario */
 
 .campo {
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    margin-bottom: 20px;
+    gap: 6px;
+    margin-bottom: 18px;
     min-width: 0;
 }
 
 .campo label {
     font-size: 13px;
-    font-weight: 600;
-    color: #344054;
+    font-weight: bold;
 }
 
 .campo input {
     width: 100%;
-    min-width: 0;
-    padding: 12px 14px;
-    border: 1px solid #dce1ea;
+    padding: 12px;
+    border: 1px solid var(--borda);
     border-radius: 8px;
     background-color: #fcfcfd;
     font-family: inherit;
     font-size: 14px;
     color: var(--texto);
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        background-color 0.2s ease;
+}
+
+.campo input:focus {
+    outline: 2px solid var(--primaria);
+    border-color: var(--primaria);
 }
 
 .campo input::placeholder {
     color: #94a3b8;
-}
-
-.campo input:hover {
-    border-color: #b8c0cf;
-}
-
-.campo input:focus {
-    outline: none;
-    border-color: var(--primaria);
-    background-color: var(--branco);
-    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.10);
 }
 
 .linha-campos {
@@ -202,18 +167,7 @@ main {
     gap: 18px;
 }
 
-/* Ações do formulário */
-
-.acoes-formulario {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    border-top: 1px solid var(--borda);
-    padding-top: 20px;
-    margin-top: 8px;
-}
-
-/* Botões */
+/* Botoes */
 
 .botao {
     display: inline-flex;
@@ -223,25 +177,10 @@ main {
     padding: 11px 18px;
     border: 1px solid transparent;
     border-radius: 8px;
+    font-size: 14px;
     font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
+    font-weight: bold;
     cursor: pointer;
-    white-space: nowrap;
-    transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
-}
-
-.botao:active:not(:disabled) {
-    transform: scale(0.98);
-}
-
-.botao:focus-visible {
-    outline: 2px solid var(--primaria);
-    outline-offset: 3px;
 }
 
 .botao:disabled {
@@ -252,28 +191,25 @@ main {
 .primario {
     background-color: var(--primaria);
     color: var(--branco);
-    box-shadow: 0 2px 4px rgba(79, 70, 229, 0.15);
 }
 
-.primario:hover:not(:disabled) {
+.primario:hover {
     background-color: var(--primaria-escura);
-    box-shadow: 0 4px 8px rgba(79, 70, 229, 0.20);
 }
 
 .secundario {
     background-color: var(--branco);
     border-color: var(--borda);
-    color: #475569;
+    color: var(--texto);
 }
 
-.secundario:hover:not(:disabled) {
-    background-color: #f8fafc;
-    border-color: #cbd5e1;
+.secundario:hover {
+    background-color: #f1f5f9;
 }
 
 .editar {
     background-color: #eef2ff;
-    color: #4338ca;
+    color: var(--primaria);
 }
 
 .editar:hover {
@@ -289,42 +225,47 @@ main {
     background-color: #ffe4e6;
 }
 
-/* Símbolos do botão de cadastro e edição */
+.acoes-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid var(--borda);
+    padding-top: 18px;
+}
+
+/*simbolos do botao de cadastro */
 
 #botao-salvar::before {
     content: "+";
-    font-size: 20px;
-    font-weight: 500;
-    line-height: 1;
+    font-size: 18px;
 }
 
 #botao-salvar.edicao::before {
     content: "✓";
-    font-size: 16px;
 }
 
 #botao-salvar:disabled::before {
     content: none;
 }
 
-/* Ícones SVG */
+/* icones */
 
 .icone {
     width: 18px;
     height: 18px;
-    flex-shrink: 0;
+    fill: none;
     stroke: currentColor;
-    stroke-width: 1.8;
+    stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
-    fill: none;
+    flex-shrink: 0;
 }
 
 .titulo-com-icone {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
 .titulo-com-icone h2 {
@@ -332,15 +273,14 @@ main {
 }
 
 .icone-titulo {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background-color: var(--primaria-clara);
-    color: var(--primaria);
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    background-color: #eef2ff;
+    color: var(--primaria);
+    border-radius: 8px;
 }
 
 /* Pesquisa */
@@ -349,16 +289,12 @@ main {
     display: flex;
     align-items: flex-end;
     gap: 12px;
-    margin: 20px 0 24px;
+    margin: 20px 0;
 }
 
 .pesquisa .campo {
     flex: 1;
     margin-bottom: 0;
-}
-
-.pesquisa .botao {
-    min-height: 44px;
 }
 
 .campo-com-icone {
@@ -368,36 +304,35 @@ main {
 .campo-com-icone .icone {
     position: absolute;
     top: 50%;
-    left: 13px;
+    left: 12px;
     transform: translateY(-50%);
-    color: #94a3b8;
+    color: var(--texto-secundario);
     pointer-events: none;
 }
 
 .campo-com-icone input {
-    padding-left: 40px;
+    padding-left: 38px;
 }
 
-/* Tabela de fundações */
+/* Tabela */
 
 .tabela-container {
-    width: 100%;
     overflow-x: auto;
     border: 1px solid var(--borda);
-    border-radius: 10px;
+    border-radius: 8px;
 }
 
 table {
     width: 100%;
-    min-width: 850px;
+    min-width: 800px;
     border-collapse: collapse;
     font-size: 13px;
 }
 
 th,
 td {
-    padding: 16px 12px;
     text-align: left;
+    padding: 14px 12px;
     border-bottom: 1px solid var(--borda);
     overflow-wrap: anywhere;
 }
@@ -405,15 +340,8 @@ td {
 th {
     background-color: #f8fafc;
     color: var(--texto-secundario);
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 12px;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-}
-
-tbody tr {
-    transition: background-color 0.2s ease;
 }
 
 tbody tr:hover {
@@ -424,86 +352,51 @@ tbody tr:last-child td {
     border-bottom: none;
 }
 
-tbody td:first-child {
-    color: var(--texto);
-    font-weight: 600;
-}
-
-tbody td:nth-child(2),
-tbody td:nth-child(4) {
-    white-space: nowrap;
-}
-
-tbody td[colspan] {
-    padding: 26px;
-    text-align: center;
-    color: var(--texto-secundario);
-    font-weight: 400;
-}
-
 .acoes-tabela {
     display: flex;
-    align-items: center;
     gap: 8px;
 }
 
 .acoes-tabela .botao {
-    min-width: 36px;
-    min-height: 36px;
     padding: 9px;
-    border-radius: 8px;
-    font-size: 12px;
 }
 
-/* Mensagens de sucesso e erro */
+td[colspan] {
+    text-align: center;
+    color: var(--texto-secundario);
+}
+
+/* Mensagens de retorno */
 
 .mensagem {
-    padding: 14px 16px;
-    margin: 16px 0;
+    padding: 12px;
+    margin-top: 16px;
+    margin-bottom: 16px;
     border-radius: 8px;
-    font-size: 13px;
-    font-weight: 500;
-    animation: aparecer 0.25s ease;
-}
-
-.mensagem[hidden] {
-    display: none;
 }
 
 .mensagem.sucesso {
     background-color: #ecfdf5;
-    color: var(--sucesso);
+    color: #166534;
     border: 1px solid #bbf7d0;
 }
 
 .mensagem.erro {
     background-color: #fff1f2;
-    color: var(--erro);
+    color: #be123c;
     border: 1px solid #fecdd3;
 }
 
-@keyframes aparecer {
-    from {
-        opacity: 0;
-        transform: translateY(-4px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Rodapé */
+/* rodape */
 
 footer {
-    padding: 18px;
     text-align: center;
     color: var(--texto-secundario);
     font-size: 12px;
+    padding: 18px;
 }
 
-/* Responsividade para tablets e celulares */
+/* para mobile */
 
 @media (max-width: 700px) {
 
@@ -511,57 +404,16 @@ footer {
         width: 94%;
     }
 
-    .cabecalho {
-        padding: 18px 0;
-    }
-
-    .cabecalho h1 {
-        font-size: 22px;
-    }
-
-    .cabecalho p {
-        font-size: 12px;
-    }
-
-    main {
-        padding-top: 24px;
-        padding-bottom: 20px;
-    }
-
-    .introducao {
-        margin-bottom: 20px;
-    }
-
     .introducao h2 {
-        font-size: 24px;
+        font-size: 23px;
     }
 
-    .introducao::before {
-        font-size: 10px;
+    .cartao {
+        padding: 16px;
     }
 
     .indicador {
         max-width: none;
-        padding: 18px 20px;
-        margin-bottom: 20px;
-    }
-
-    .indicador strong {
-        font-size: 32px;
-    }
-
-    .cartao {
-        padding: 18px;
-        border-radius: 12px;
-        margin-bottom: 20px;
-    }
-
-    .cartao h2 {
-        font-size: 19px;
-    }
-
-    .cartao .descricao {
-        margin-bottom: 20px;
     }
 
     .linha-campos {
@@ -569,20 +421,8 @@ footer {
         gap: 0;
     }
 
-    .campo {
-        margin-bottom: 16px;
-    }
-
     .campo input {
         font-size: 16px;
-    }
-
-    .acoes-formulario {
-        flex-direction: column;
-    }
-
-    .botao {
-        min-height: 44px;
     }
 
     .pesquisa {
@@ -590,20 +430,13 @@ footer {
         align-items: stretch;
     }
 
-    .pesquisa .campo {
-        width: 100%;
+    .acoes-formulario {
+        flex-direction: column;
     }
 
-    .pesquisa .botao {
-        width: 100%;
-    }
-
-    /* Transforma a tabela em cartões */
 
     .tabela-container {
-        overflow-x: visible;
         border: none;
-        border-radius: 0;
     }
 
     table,
@@ -619,139 +452,45 @@ footer {
         height: 1px;
         overflow: hidden;
         clip-path: inset(50%);
-        white-space: nowrap;
     }
 
     tbody tr {
         display: block;
         background-color: var(--branco);
         border: 1px solid var(--borda);
-        border-radius: 10px;
-        padding: 16px;
-        margin-bottom: 14px;
-    }
-
-    tbody tr:last-child {
-        margin-bottom: 0;
-    }
-
-    tbody tr:hover {
-        background-color: var(--branco);
+        border-radius: 8px;
+        padding: 14px;
+        margin-bottom: 12px;
     }
 
     tbody td {
         display: block;
-        width: 100%;
         padding: 8px 0;
-        border-bottom: none;
-        overflow-wrap: anywhere;
-        white-space: normal;
-    }
-
-    tbody td:nth-child(2),
-    tbody td:nth-child(4) {
-        white-space: normal;
+        border: none;
     }
 
     tbody td[data-label]::before {
         content: attr(data-label);
         display: block;
-        font-size: 11px;
-        font-weight: 600;
+        font-size: 12px;
+        font-weight: bold;
         color: var(--texto-secundario);
         margin-bottom: 4px;
     }
 
     tbody td[data-label="Nome"] {
         font-size: 17px;
-        font-weight: 600;
-        color: var(--texto);
+        font-weight: bold;
     }
 
     tbody td.celula-acoes {
         border-top: 1px solid var(--borda);
-        padding-top: 14px;
+        padding-top: 12px;
         margin-top: 8px;
-    }
-
-    .acoes-tabela {
-        display: flex;
-        gap: 10px;
     }
 
     .acoes-tabela .botao {
         flex: 1;
-        min-height: 44px;
         padding: 12px;
-        font-size: 14px;
     }
-
-    .acoes-tabela .icone {
-        width: 19px;
-        height: 19px;
-    }
-
-    tbody td[colspan] {
-        padding: 12px 0;
-        text-align: center;
-        color: var(--texto-secundario);
-    }
-
-    footer {
-        padding: 14px;
-        font-size: 11px;
-    }
-}
-
-/* Telas muito pequenas */
-
-@media (max-width: 360px) {
-
-    .cartao {
-        padding: 14px;
-    }
-
-    .introducao h2 {
-        font-size: 21px;
-    }
-
-    .cabecalho h1 {
-        font-size: 20px;
-    }
-
-    .titulo-com-icone {
-        gap: 8px;
-    }
-
-    .icone-titulo {
-        width: 32px;
-        height: 32px;
-    }
-}
-
-/* Acessibilidade para usuários sensíveis a animações */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto !important;
-    }
-}
-#botao-salvar::before {
-    content: "+";
-    font-size: 20px;
-    font-weight: 500;
-    line-height: 1;
-}
-
-#botao-salvar.edicao::before {
-    content: "✓";
-}
-
-#botao-salvar:disabled::before {
-    content: none;
 }
